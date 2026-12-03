@@ -30,10 +30,13 @@ header {
     gap: 10px;
 }
 
-header img {
-    width: 150px;
-    height: 170px;
-    object-fit: contain;
+@media (max-width: 500px) {
+    header img {
+        width: 200px;
+        height: 200px;
+        flex-shrink: 0;
+    }
+}
 }
 
 .header-title {
