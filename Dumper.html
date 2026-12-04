@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Equipment Information System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background: #90EE90;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+header img {
+    width: 300px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.header-title span {
+    display: block;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+/* MAIN TITLE */
+.system-title {
+    background: #e6f2ff;
+    color: #084b83;
+    border: 2px solid #1e6091;
+    border-radius: 8px;
+    padding: 13px;
+    margin: 18px auto;
+    max-width: 850px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* SECTION TITLE */
+.section-title {
+    max-width: 850px;
+    margin: 28px auto 12px;
+    padding: 10px;
+    background: #dceeff;
+    color: #084b83;
+    border-left: 5px solid #1e6091;
+    border-radius: 6px;
+    font-size: 20px;
+    text-align: left;
+}
+
+/* BUTTON GRID */
+.button-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 850px;
+    margin: 15px auto 25px;
+}
+
+.button {
+    background: #007bff;
+    color: white;
+    border: 0;
+    padding: 15px 8px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+}
+
+.button:hover {
+    background: #0056b3;
+}
+
+.vehicle-icon {
+    width: 30px;
+    height: 26px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* POPUP OVERLAY */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 99;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: white;
+    padding: 20px;
+    width: min(92%,430px);
+    max-height: 88vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 12px;
+    z-index: 100;
+    box-shadow: 0 5px 25px rgba(0,0,0,.35);
+    text-align: center;
+}
+
+.popup h2 {
+    color: red;
+    margin: 0 0 10px;
+    font-size: 23px;
+}
+
+.popup > p {
+    font-weight: bold;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* EQUIPMENT CARD */
+.card {
+    background: #F5FFFA;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+/* CIRCULAR PHOTO */
+.photo-frame {
+    width: 150px;
+    height: 150px;
+    min-width: 150px;
+    min-height: 150px;
+    max-width: 150px;
+    max-height: 150px;
+    margin: 10px auto;
+    border: 4px solid #1e6091;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8eef3;
+    box-shadow: 0 3px 10px rgba(0,0,0,.30);
+}
+
+.photo-frame .vehicle-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card h3 {
+    color: #333;
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+/* DETAILS */
+.details {
+    text-align: left;
+    font-size: 14px;
+    width: 100%;
+}
+
+.details .title {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 5px;
+    padding: 11px 5px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+.details .title:last-child {
+    border-bottom: 0;
+}
+
+.details .title span:first-child {
+    color: #555;
+}
+
+.details .title span:last-child {
+    color: #111;
+    text-align: left;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    background: #dc3545;
+    color: white;
+    border: 0;
+    padding: 12px 35px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.close-btn:hover {
+    background: #a71d2a;
+}
+
+/* TABLET */
+@media(max-width:768px) {
+    .button-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    header {
+        padding: 15px 8px;
+    }
+
+    header img {
+        width: 75px;
+        height: 60px;
+    }
+
+    .header-title {
+        font-size: 16px;
+    }
+
+    .header-title span {
+        font-size: 13px;
+    }
+
+    .system-title {
+        font-size: 19px;
+    }
+}
+
+/* MOBILE */
+@media(max-width:500px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 10px 5px;
+        gap: 5px;
+    }
+
+    header img {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+    }
+
+    .header-title {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .header-title span {
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .system-title {
+        font-size: 16px;
+        padding: 11px 6px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        margin-top: 22px;
+    }
+
+    .button-container {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+        margin: 12px auto 20px;
+    }
+
+    .button {
+        font-size: 13px;
+        padding: 12px 4px;
+        min-height: 46px;
+        gap: 5px;
+    }
+
+    .vehicle-icon {
+        width: 23px;
+        height: 22px;
+    }
+
+    .popup {
+        width: 94%;
+        max-width: 400px;
+        max-height: 85dvh;
+        padding: 14px 12px;
+    }
+
+    .popup h2 {
+        font-size: 20px;
+    }
+
+    .popup > p {
+        font-size: 12px;
+        margin: 8px 0 12px;
+    }
+
+    .card {
+        padding: 12px 10px;
+    }
+
+    .photo-frame {
+        width: 120px;
+        height: 120px;
+        min-width: 120px;
+        min-height: 120px;
+        max-width: 120px;
+        max-height: 120px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .details {
+        font-size: 12px;
+    }
+
+    .details .title {
+        grid-template-columns: 40% 60%;
+        padding: 10px 3px;
+    }
+
+    .close-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width:360px) {
+    .popup {
+        width: 96%;
+        padding: 10px;
+    }
+
+    .details {
+        font-size: 11px;
+    }
+
+    .details .title {
+        grid-template-columns: 38% 62%;
+    }
+
+    .photo-frame {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        min-height: 100px;
+        max-width: 100px;
+        max-height: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COMPANY HEADER -->
+<header>
+    <img src="ntpc-logo.png" alt="NTPC Logo">
+
+    <div class="header-title">
+        NTPC Mining Limited (NML)
+        <span>Chatti Bariatu Coal Mining Project</span>
+        <span>चट्टी बरियातू कोल माइनिंग परियोजना</span>
+    </div>
+
+    <img src="rithwik-logo.png" alt="Rithwik Logo">
+</header>
+
+<!-- MAIN TITLE -->
+<div class="system-title">
+    Digital Equipment Information System
+</div>
+
+<!-- TIPPER SECTION -->
+<h2 class="section-title">Tipper Details</h2>
+<div class="button-container" id="tipperContainer"></div>
+
+<!-- DUMPER SECTION -->
+<h2 class="section-title">Dumper Details</h2>
+<div class="button-container" id="dumperContainer"></div>
+
+<!-- POPUP OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<script>
+
+/* VEHICLE ICON */
+const vehicleIcon = `
+<svg class="vehicle-icon" viewBox="0 0 64 48" aria-hidden="true">
+    <path d="M4 8h34v23H4z"/>
+    <path d="M38 17h12l10 12v9H38z"/>
+    <path d="M42 21h7l6 8H42z" fill="#007bff"/>
+    <path d="M2 34h60v5H2z"/>
+    <circle cx="16" cy="40" r="6" fill="#222"/>
+    <circle cx="49" cy="40" r="6" fill="#222"/>
+    <circle cx="16" cy="40" r="2.5" fill="#fff"/>
+    <circle cx="49" cy="40" r="2.5" fill="#fff"/>
+</svg>`;
+
+
+/* TIPPER DATA */
+const tipperData = [
+    {"mrn":"10010012","equipment":"Tipper","dno":"1","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"06-04-2023"},
+    {"mrn":"10010013","equipment":"Tipper","dno":"2","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"06-04-2023"},
+    {"mrn":"10010014","equipment":"Tipper","dno":"3","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010015","equipment":"Tipper","dno":"4","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010016","equipment":"Tipper","dno":"5","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010017","equipment":"Tipper","dno":"6","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010018","equipment":"Tipper","dno":"7","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"08-04-2023"},
+    {"mrn":"10010019","equipment":"Tipper","dno":"8","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010020","equipment":"Tipper","dno":"9","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010021","equipment":"Tipper","dno":"10","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"06-04-2023"},
+    {"mrn":"10010022","equipment":"Tipper","dno":"11","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"06-04-2023"},
+    {"mrn":"10010023","equipment":"Tipper","dno":"12","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"06-04-2023"},
+    {"mrn":"10010024","equipment":"Tipper","dno":"13","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010025","equipment":"Tipper","dno":"14","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"12-04-2023"},
+    {"mrn":"10010026","equipment":"Tipper","dno":"15","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"08-04-2023"},
+    {"mrn":"10010027","equipment":"Tipper","dno":"16","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"18-05-2023"},
+    {"mrn":"10010028","equipment":"Tipper","dno":"17","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"13-05-2023"},
+    {"mrn":"10010029","equipment":"Tipper","dno":"18","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"18-05-2023"},
+    {"mrn":"10010030","equipment":"Tipper","dno":"19","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"13-05-2023"},
+    {"mrn":"10010031","equipment":"Tipper","dno":"20","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2023","date":"13-05-2023"},
+    {"mrn":"10010187","equipment":"Tipper","dno":"48","make":"TATA PRIMA 3530","capacity":"35 Ton","yom":"2021","date":"14-12-2022"},
+    {"mrn":"10010058","equipment":"Tipper","dno":"94","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"07-11-2024"},
+    {"mrn":"10010059","equipment":"Tipper","dno":"95","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"11-11-2024"},
+    {"mrn":"10010060","equipment":"Tipper","dno":"96","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"11-11-2024"},
+    {"mrn":"10010061","equipment":"Tipper","dno":"97","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"11-11-2024"},
+    {"mrn":"10010062","equipment":"Tipper","dno":"98","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-11-2024"},
+    {"mrn":"10010063","equipment":"Tipper","dno":"99","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-11-2024"},
+    {"mrn":"10010064","equipment":"Tipper","dno":"100","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"11-11-2024"},
+    {"mrn":"10010065","equipment":"Tipper","dno":"101","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"07-11-2024"},
+    {"mrn":"10010066","equipment":"Tipper","dno":"102","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"07-11-2024"},
+    {"mrn":"10010067","equipment":"Tipper","dno":"103","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"07-11-2024"},
+    {"mrn":"10010068","equipment":"Tipper","dno":"104","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"15-11-2024"},
+    {"mrn":"10010069","equipment":"Tipper","dno":"105","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"13-11-2024"},
+    {"mrn":"10010070","equipment":"Tipper","dno":"106","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"15-11-2024"},
+    {"mrn":"10010071","equipment":"Tipper","dno":"107","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-11-2024"},
+    {"mrn":"10010072","equipment":"Tipper","dno":"108","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"13-11-2024"},
+    {"mrn":"20060054","equipment":"Tipper","dno":"109","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2023","date":"21-12-2024"},
+    {"mrn":"20060055","equipment":"Tipper","dno":"110","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2023","date":"14-12-2024"},
+    {"mrn":"10010167","equipment":"Tipper","dno":"116","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010168","equipment":"Tipper","dno":"117","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010169","equipment":"Tipper","dno":"118","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010170","equipment":"Tipper","dno":"119","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010171","equipment":"Tipper","dno":"120","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010172","equipment":"Tipper","dno":"121","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"25-02-2025"},
+    {"mrn":"10010191","equipment":"Tipper","dno":"122","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010192","equipment":"Tipper","dno":"123","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010193","equipment":"Tipper","dno":"124","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010194","equipment":"Tipper","dno":"125","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010195","equipment":"Tipper","dno":"126","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010196","equipment":"Tipper","dno":"127","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010197","equipment":"Tipper","dno":"128","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010198","equipment":"Tipper","dno":"129","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010199","equipment":"Tipper","dno":"130","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010200","equipment":"Tipper","dno":"131","make":"Eicher 8035 XM","capacity":"35 Ton","yom":"2024","date":"09-05-2026"},
+    {"mrn":"10010201","equipment":"Tipper","dno":"132","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"18-06-2026"},
+    {"mrn":"10010202","equipment":"Tipper","dno":"133","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010203","equipment":"Tipper","dno":"134","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010204","equipment":"Tipper","dno":"135","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"03-06-2026"},
+    {"mrn":"10010205","equipment":"Tipper","dno":"136","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010206","equipment":"Tipper","dno":"137","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"03-06-2026"},
+    {"mrn":"10010207","equipment":"Tipper","dno":"138","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"08-06-2026"},
+    {"mrn":"10010208","equipment":"Tipper","dno":"139","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"03-06-2026"},
+    {"mrn":"10010209","equipment":"Tipper","dno":"140","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"09-06-2026"},
+    {"mrn":"10010210","equipment":"Tipper","dno":"141","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010211","equipment":"Tipper","dno":"142","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010212","equipment":"Tipper","dno":"143","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"06-06-2026"},
+    {"mrn":"10010213","equipment":"Tipper","dno":"144","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"18-06-2026"},
+    {"mrn":"10010214","equipment":"Tipper","dno":"145","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"26-06-2026"},
+    {"mrn":"10010215","equipment":"Tipper","dno":"146","make":"BHARATBENZ-3532","capacity":"35 Ton","yom":"2026","date":"08-06-2026"}
+];
+
+
+/* DUMPER DATA */
+const dumperData = [
+    {"mrn":"10010032","equipment":"Dumper","dno":"61","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"10-01-2024"},
+    {"mrn":"10010033","equipment":"Dumper","dno":"62","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"10-01-2024"},
+    {"mrn":"10010034","equipment":"Dumper","dno":"63","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"10-01-2024"},
+    {"mrn":"10010035","equipment":"Dumper","dno":"64","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"11-01-2024"},
+    {"mrn":"10010036","equipment":"Dumper","dno":"65","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"16-01-2024"},
+    {"mrn":"10010037","equipment":"Dumper","dno":"66","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"30-01-2024"},
+    {"mrn":"10010038","equipment":"Dumper","dno":"67","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"02-02-2024"},
+    {"mrn":"10010039","equipment":"Dumper","dno":"68","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"30-01-2024"},
+    {"mrn":"10010040","equipment":"Dumper","dno":"69","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"02-02-2024"},
+    {"mrn":"10010041","equipment":"Dumper","dno":"70","make":"SANY SKT90S","capacity":"60 Ton","yom":"2024","date":"02-02-2024"},
+    {"mrn":"10010052","equipment":"Dumper","dno":"88","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"02-11-2024"},
+    {"mrn":"10010053","equipment":"Dumper","dno":"89","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"05-11-2024"},
+    {"mrn":"10010054","equipment":"Dumper","dno":"90","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"01-11-2024"},
+    {"mrn":"10010055","equipment":"Dumper","dno":"91","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"02-11-2024"},
+    {"mrn":"10010056","equipment":"Dumper","dno":"92","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"25-11-2024"},
+    {"mrn":"10010057","equipment":"Dumper","dno":"93","make":"SANY SKT105S","capacity":"70 Ton","yom":"2024","date":"01-11-2024"}
+];
+
+
+/* CREATE EQUIPMENT BUTTONS AND POPUPS */
+function createEquipmentButtons(data, containerId, type, imageFile) {
+
+    const container = document.getElementById(containerId);
+
+    data.forEach((item, index) => {
+
+        const number = String(index + 1).padStart(2, "0");
+        const displayName = `${type}-${number}`;
+
+        // Equipment Button
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button";
+        button.innerHTML = `${vehicleIcon}<span>${displayName}</span>`;
+
+        button.addEventListener("click", () => showPopup(displayName));
+
+        container.appendChild(button);
+
+        // Equipment Popup
+        const popup = document.createElement("div");
+        popup.className = "popup";
+        popup.id = "popup-" + displayName;
+
+        popup.innerHTML = `
+            <h2>${displayName}</h2>
+            <p>Details of ${type} Equipment</p>
+
+            <div class="card">
+
+                <div class="photo-frame">
+                    <img
+                        class="vehicle-photo"
+                        src="${imageFile}"
+                        alt="${type} Photo"
+                        onerror="this.style.display='none';"
+                    >
+                </div>
+
+                <h3>${displayName}</h3>
+
+                <div class="details">
+
+                    <div class="title">
+                        <span>MRN</span>
+                        <span>${item.mrn}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>EQUIPMENT</span>
+                        <span>${item.equipment}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>D.No</span>
+                        <span>${item.dno}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>MAKE</span>
+                        <span>${item.make}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>CAPACITY</span>
+                        <span>${item.capacity}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>YOM</span>
+                        <span>${item.yom}</span>
+                    </div>
+
+                    <div class="title">
+                        <span>INDUCTED ON</span>
+                        <span>${item.date}</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <button
+                class="close-btn"
+                type="button"
+                onclick="closePopup()">
+                Close
+            </button>
+        `;
+
+        document.body.appendChild(popup);
+    });
+}
+
+
+/* LOAD TIPPER AND DUMPER */
+createEquipmentButtons(
+    tipperData,
+    "tipperContainer",
+    "Tipper",
+    "tipper.png"
+);
+
+createEquipmentButtons(
+    dumperData,
+    "dumperContainer",
+    "Dumper",
+    "dumper.png"
+);
+
+
+/* SHOW POPUP */
+function showPopup(name) {
+
+    closePopup();
+
+    const popup = document.getElementById("popup-" + name);
+
+    if (!popup) return;
+
+    popup.style.display = "block";
+
+    document.getElementById("overlay").style.display = "block";
+
+    document.body.style.overflow = "hidden";
+
+    popup.querySelector(".close-btn").focus();
+}
+
+
+/* CLOSE POPUP */
+function closePopup() {
+
+    document.querySelectorAll(".popup").forEach(popup => {
+        popup.style.display = "none";
+    });
+
+    document.getElementById("overlay").style.display = "none";
+
+    document.body.style.overflow = "";
+}
+
+
+/* ESCAPE KEY */
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closePopup();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
